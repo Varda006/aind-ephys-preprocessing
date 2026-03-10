@@ -365,18 +365,29 @@ if __name__ == "__main__":
             else:
                 recording_ps_full = recording
 
+                       # convert unsigned Maxwell recordings to signed before filtering
+            recording_ps_full = spre.unsigned_to_signed(recording_ps_full)
+
             if FILTER_TYPE == "highpass":
-                recording_filt_full = spre.highpass_filter(recording_ps_full, **preprocessing_params["highpass_filter"])
+                recording_filt_full = spre.highpass_filter(
+                    recording_ps_full,
+                    **preprocessing_params["highpass_filter"]
+                )
                 preprocessing_visualization_data[recording_name]["timeseries"]["full"].update(
                     dict(highpass=recording_filt_full.to_dict(relative_to=data_folder, recursive=True))
                 )
                 preprocessing_params["filter_type"] = "highpass"
+
             elif FILTER_TYPE == "bandpass":
-                recording_filt_full = spre.bandpass_filter(recording_ps_full, **preprocessing_params["bandpass_filter"])
+                recording_filt_full = spre.bandpass_filter(
+                    recording_ps_full,
+                    **preprocessing_params["bandpass_filter"]
+                )
                 preprocessing_visualization_data[recording_name]["timeseries"]["full"].update(
                     dict(bandpass=recording_filt_full.to_dict(relative_to=data_folder, recursive=True))
                 )
                 preprocessing_params["filter_type"] = "bandpass"
+
             else:
                 raise ValueError(f"Filter type {FILTER_TYPE} not recognized")
 
